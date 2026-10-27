@@ -1,0 +1,342 @@
+/* ================================================================
+   components.css — All reusable UI components
+   Depends on: base.css
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   POLAROID ROW WRAPPER
+   →  about.js (.dz-polaroid-row)
+   ---------------------------------------------------------------- */
+
+.dz-polaroid-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+/* ----------------------------------------------------------------
+   POLAROID CARD — base styles
+   →  PolaroidCard.js (.dz-polaroid, .polaroid__image, .polaroid__caption)
+   →  ProfileCard.js  (.dz-polaroid, .polaroid__image, .polaroid__caption)
+   Both components are structurally identical and share all these rules.
+   ---------------------------------------------------------------- */
+
+.dz-polaroid {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 10px 32px;
+  background: var(--surface);
+  border-radius: 2px;
+  box-shadow:
+    0 2px 8px  rgba(61, 32, 48, 0.08),
+    0 8px 24px rgba(61, 32, 48, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+/* Tape strip */
+.dz-polaroid::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 18px;
+  background: rgba(252, 231, 239, 0.9);
+  border: 1px solid var(--rose-soft);
+  border-radius: 1px;
+}
+
+.polaroid__image {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  background: var(--rose-blush); /* fallback before image loads */
+}
+
+.polaroid__caption {
+  position: absolute;
+  bottom: 8px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--ink-light);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* ----------------------------------------------------------------
+   POLAROID ROTATION VARIANTS
+
+   About page  →  about.js applies these to ProfileCard instances:
+     .dz-polaroid--left / --center / --right
+
+   Gallery page  →  gallery.js applies these to PolaroidCard instances:
+     .polaroid-top / .polaroid-middle / .polaroid-bottom
+   ---------------------------------------------------------------- */
+
+.dz-polaroid--left,
+.polaroid-top   { transform: rotate(-4deg) translateY(4px); }
+
+.dz-polaroid--center,
+.polaroid-middle { transform: rotate(0deg); z-index: 2; }
+
+.dz-polaroid--right,
+.polaroid-bottom { transform: rotate(4deg) translateY(4px); }
+
+/* Shared hover — lift and straighten */
+.dz-polaroid:hover {
+  transform: rotate(0deg) translateY(-8px);
+  box-shadow:
+    0 4px 16px rgba(61, 32, 48, 0.12),
+    0 16px 40px rgba(61, 32, 48, 0.10);
+}
+
+/* ----------------------------------------------------------------
+   CONTENT PANEL
+   →  about.js (.content-panel, data-tag="Bio")
+   ---------------------------------------------------------------- */
+
+.content-panel {
+  position: relative;
+  max-width: 660px;
+  margin: 0 auto var(--space-lg);
+  padding: var(--space-lg) calc(var(--space-lg) * 1.2);
+  background: var(--surface);
+  border: 1px solid var(--rose-blush);
+  border-top: 2px solid var(--rose-soft);
+  border-radius: var(--radius-md);
+  font-size: 0.96rem;
+  line-height: 1.9;
+  color: var(--burgundy-mid);
+}
+
+/* Floating tag pill — driven by data-tag attribute set in JS */
+.content-panel[data-tag]::before {
+  content: attr(data-tag);
+  position: absolute;
+  top: -9px;
+  left: 20px;
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--surface);
+  background: var(--rose-mid);
+  padding: 2px 10px;
+  border-radius: 2px;
+}
+
+.content-panel p + p {
+  margin-top: var(--space-md);
+}
+
+/* ----------------------------------------------------------------
+   LINKS ROW
+   →  about.js (.dz-links, a)
+   ---------------------------------------------------------------- */
+
+.dz-links {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.dz-links a {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  padding: 8px 22px;
+  border: 1px solid var(--rose-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.dz-links a:hover {
+  background: var(--rose-blush);
+  border-color: var(--rose-mid);
+  color: var(--burgundy);
+}
+
+/* ----------------------------------------------------------------
+   PRICING TABLE
+   →  PricingTable.js
+       .pricing-row, .table-header
+       .header-title, .header-price, .header-description
+       .pricing-title, .pricing-price, .pricing-description
+   ---------------------------------------------------------------- */
+
+.pricing-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 3fr;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--rose-blush);
+  align-items: start;
+  transition: background 0.15s ease;
+}
+
+.pricing-row.table-header {
+  border-bottom: 1.5px solid var(--rose-soft);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.pricing-row:not(.table-header):hover {
+  background: var(--rose-mist);
+  border-radius: var(--radius-sm);
+}
+
+.header-title,
+.header-price,
+.header-description {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rose-mid);
+}
+
+.pricing-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+.pricing-price {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--rose-deep);
+}
+
+.pricing-description {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--ink-light);
+  line-height: 1.7;
+}
+
+/* ----------------------------------------------------------------
+   COMMISSION FORM
+   →  CommissionForm.js (.commission-form, inputs, textarea, button,
+                         .error-message, .success-message)
+   NOTE: commissions.js also calls .classList.add("commission-form")
+   on the returned element — that's a duplicate. You can remove the
+   line in commissions.js; the form already has the class from inside
+   CommissionForm.js itself.
+   ---------------------------------------------------------------- */
+
+.commission-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 540px;
+  margin: 0 auto;
+  padding: var(--space-lg) calc(var(--space-lg) * 1.2);
+  background: var(--surface);
+  border: 1px solid var(--rose-blush);
+  border-top: 2px solid var(--rose-soft);
+  border-radius: var(--radius-md);
+}
+
+.commission-form input,
+.commission-form textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--burgundy-mid);
+  background: var(--page-bg);
+  border: 1px solid var(--rose-blush);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  resize: vertical;
+}
+
+.commission-form input::placeholder,
+.commission-form textarea::placeholder {
+  color: var(--ink-light);
+  opacity: 0.7;
+}
+
+.commission-form input:focus,
+.commission-form textarea:focus {
+  border-color: var(--rose-soft);
+  background: var(--surface);
+}
+
+.commission-form textarea {
+  min-height: 120px;
+}
+
+.commission-form button[type="submit"] {
+  align-self: flex-start;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--surface);
+  background: var(--burgundy);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 28px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.commission-form button[type="submit"]:hover {
+  background: var(--rose-deep);
+  transform: translateY(-1px);
+}
+
+.commission-form button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+/* Inline field validation error — CommissionForm.js (.error-message) */
+.error-message {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: #b04060;
+  margin-top: -0.5rem;
+  min-height: 1em;
+}
+
+/* Full-form success replacement — CommissionForm.js (.success-message) */
+.success-message {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: var(--space-lg) calc(var(--space-lg) * 1.2);
+  background: var(--rose-mist);
+  border: 1px solid var(--rose-soft);
+  border-top: 2px solid var(--rose-mid);
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--burgundy);
+  text-align: center;
+}

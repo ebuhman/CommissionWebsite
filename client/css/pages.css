@@ -1,0 +1,184 @@
+/* ================================================================
+   pages.css — Page-specific layout and overrides
+   Depends on: base.css, layout.css, components.css
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   ABOUT PAGE
+   →  about.js (.page.about-page)
+   .page from layout.css handles the shell; all children are
+   covered by components.css. Nothing extra needed here.
+   ---------------------------------------------------------------- */
+
+.about-page {
+  /* intentionally empty — inherits .page */
+}
+
+/* ----------------------------------------------------------------
+   GALLERY PAGE
+   →  gallery.js (.page, .polaroid-wrapper, .gallery-wrapper,
+                  .polaroid-top, .polaroid-middle, .polaroid-bottom)
+
+   Structure gallery.js produces:
+     <div class="page">
+       <h1 class="page-heading">Gallery</h1>
+       <div class="polaroid-wrapper">
+         <h2>Best Works</h2>
+         <div class="dz-polaroid polaroid-top">…</div>
+         <div class="dz-polaroid polaroid-middle">…</div>
+         <div class="dz-polaroid polaroid-bottom">…</div>
+       </div>
+       <div class="gallery-wrapper">
+         <h2>Other Memorable Projects</h2>
+         <div class="gallery-grid">…</div>
+       </div>
+     </div>
+   ---------------------------------------------------------------- */
+
+/* polaroid-wrapper: h2 above, cards stack vertically with overlap */
+.polaroid-wrapper {
+  margin-bottom: var(--space-xl);
+}
+
+.polaroid-wrapper > h2 {
+  margin-bottom: var(--space-lg);
+}
+
+/* Vertical stack — each card overlaps the one above it */
+.polaroid-wrapper > .dz-polaroid {
+  display: flex;
+  width: 70%;           /* wide — fills most of the content column */
+  max-width: 560px;
+  margin: 0 auto;       /* horizontally centred */
+  margin-bottom: -60px; /* overlap amount — cards peek under each other */
+  position: relative;
+}
+
+/* Last card has no overlap below it */
+.polaroid-wrapper > .dz-polaroid:last-child {
+  margin-bottom: 0;
+}
+
+/* Make the image fill the wider card */
+.polaroid-wrapper > .dz-polaroid .polaroid__image {
+  width: 100%;
+  height: 380px;
+}
+
+/* Rotation — subtle tilt alternates for a natural scattered feel */
+.polaroid-wrapper > .dz-polaroid.polaroid-top {
+  transform: rotate(-2deg);
+  z-index: 1;
+}
+
+.polaroid-wrapper > .dz-polaroid.polaroid-middle {
+  transform: rotate(1.5deg);
+  z-index: 2;
+}
+
+.polaroid-wrapper > .dz-polaroid.polaroid-bottom {
+  transform: rotate(-1deg);
+  z-index: 3;
+}
+
+/* Hover — lift the card above its siblings */
+.polaroid-wrapper > .dz-polaroid:hover {
+  transform: rotate(0deg) translateY(-12px);
+  z-index: 10;
+}
+
+/* Extra bottom padding on the wrapper to reveal the last card
+   fully after the negative margins collapse */
+.polaroid-wrapper {
+  padding-bottom: 80px;
+}
+
+/* Gallery grid section */
+.gallery-wrapper {
+  margin-top: var(--space-xl);
+}
+
+/* ----------------------------------------------------------------
+   GALLERY GRID  (picture-book style)
+   →  GalleryGrid.js (.gallery-grid, img)
+   ---------------------------------------------------------------- */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 4px; /* hairline gaps — picture-book feel */
+}
+
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  background: var(--rose-blush); /* placeholder tint before image loads */
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.gallery-grid img:hover {
+  opacity: 0.88;
+  transform: scale(1.01);
+  position: relative;
+  z-index: 1;
+}
+
+/* ----------------------------------------------------------------
+   COMMISSIONS PAGE
+   ---------------------------------------------------------------- */
+
+.commission-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+ 
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: var(--space-lg);
+  row-gap: var(--space-lg);
+ 
+  grid-template-areas:
+    "heading      heading      heading"
+    "pricing      pricing      pricing"
+    "recolor      minormesh    fullbody"
+    "form         form         form";
+}
+ 
+.commission-page h1.page-heading {
+  grid-area: heading;
+}
+ 
+.commission-page .pricing {
+  grid-area: pricing;
+  margin-bottom: 0;
+}
+ 
+.commission-page .recolor-card   { grid-area: recolor; }
+.commission-page .minormesh-card { grid-area: minormesh; }
+.commission-page .fullbody-card  { grid-area: fullbody; }
+ 
+/* Equal size, fill their column */
+.commission-page .dz-polaroid {
+  width: 100%;
+}
+ 
+.commission-page .dz-polaroid .polaroid__image {
+  width: 100%;
+  height: 220px;
+}
+ 
+/* Alternate tilts across the three cards */
+.commission-page .recolor-card   { transform: rotate(-2deg); }
+.commission-page .minormesh-card { transform: rotate(1deg); }
+.commission-page .fullbody-card  { transform: rotate(-1.5deg); }
+ 
+.commission-page .dz-polaroid:hover {
+  transform: rotate(0deg) translateY(-6px);
+}
+ 
+.commission-page .commission-form {
+  grid-area: form;
+  max-width: 100%;
+}

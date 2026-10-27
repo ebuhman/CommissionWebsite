@@ -1,0 +1,145 @@
+/* ================================================================
+   layout.css — Nav, page shell, shared headings
+   Depends on: base.css
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   SITE NAV  →  NavBar.js (.site-nav, button)
+   ---------------------------------------------------------------- */
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-xl);
+  height: 64px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rose-blush);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* All nav buttons share this base */
+.site-nav button {
+  all: unset;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  padding: 4px 0;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  margin-left: var(--space-lg);
+}
+
+.site-nav button:hover,
+.site-nav button.active {
+  color: var(--burgundy);
+  border-bottom-color: var(--rose-soft);
+}
+
+/* First button = wordmark / logo (Home) */
+.site-nav button:first-child {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: none;
+  color: var(--burgundy);
+  margin-left: 0;
+  margin-right: auto;
+  border-bottom: none;
+}
+
+.site-nav button:first-child:hover {
+  color: var(--rose-deep);
+  border-bottom: none;
+}
+
+/* ----------------------------------------------------------------
+   PAGE SHELL  →  about.js (.page), gallery.js (.page)
+   NOTE: commission-page should also add .page — see readme note.
+   ---------------------------------------------------------------- */
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-xl) calc(var(--space-xl) * 2);
+}
+
+/* ----------------------------------------------------------------
+   PAGE HEADING — three patterns used across pages:
+
+   Pattern A — about.js:
+     <div class="page-heading">          ← wrapper div
+       <div>
+         <span class="page-heading__label">Profile</span>
+         <h1>About</h1>
+       </div>
+       <span class="page-heading__bar"></span>
+     </div>
+
+   Pattern B — gallery.js, commissions.js:
+     <h1 class="page-heading">Gallery</h1>   ← h1 directly
+
+   Both patterns render consistently with the rules below.
+   ---------------------------------------------------------------- */
+
+/* Wrapper div variant */
+div.page-heading {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-xl);
+}
+
+/* Small label above the title — page-heading__label */
+.page-heading__label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--rose-mid);
+  margin-bottom: 0.35rem;
+}
+
+/* h1 inside a wrapper div */
+div.page-heading h1,
+/* h1 used directly as page-heading */
+h1.page-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: var(--burgundy);
+  margin-bottom: var(--space-xl);
+}
+
+/* Thin underline bar — page-heading__bar */
+.page-heading__bar {
+  display: block;
+  width: 48px;
+  height: 1.5px;
+  background: var(--rose-soft);
+  margin-top: 0.75rem;
+}
+
+/* ----------------------------------------------------------------
+   SECTION SUBHEADINGS  →  gallery.js (h2 inside wrappers)
+   ---------------------------------------------------------------- */
+
+.polaroid-wrapper h2,
+.gallery-wrapper h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--burgundy);
+  margin-bottom: var(--space-md);
+  letter-spacing: 0.03em;
+}
