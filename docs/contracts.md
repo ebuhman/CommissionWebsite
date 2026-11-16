@@ -35,6 +35,7 @@ Current success and failure messages are defined in `commissionController.js` an
 
 - Client assets are referenced by paths such as `/client/assets/images/...` and `client/assets/images/...`; path consistency must be checked when changing assets.
 - Uploaded files are not exposed at `/uploads`; Discord receives temporary in-memory attachments.
+- The gallery inventory includes the ten added WebP screenshots in `client/assets/images/Gallery/`, listed by `client/public/index.html` and `client/data/galleryData.js`.
 - Four stylesheets are loaded in order in `client/public/index.html`: `base.css`, `layout.css`, `components.css`, `pages.css`.
 
 ### About bio
@@ -42,6 +43,10 @@ Current success and failure messages are defined in `commissionController.js` an
 Current behavior: the About page displays the user-provided Maccaoiato/Hannah biography in both the static document and dynamic page implementation, using paragraph text nodes without changing the existing layout, links, or styling. Sources: `client/public/about.html` and `client/pages/about.js`.
 
 Intended behavior: keep the biography synchronized across those two implementations when the About copy changes. Blast radius: About page content only; no backend route, payload, or integration behavior changes. Verified by source inspection and the static-page smoke check for `/about`.
+
+## Gallery inventory change
+
+The ten user-provided WebP screenshots were copied into `client/assets/images/Gallery/` and added to both the static gallery document and gallery data source. This affects only gallery content and asset delivery; routes, layout, styling, and backend behavior are unchanged. Verified by checking all ten files exist and by `git diff --check` on 2026-11-16.
 
 ## Environment and external integrations
 

@@ -166,6 +166,36 @@ export const galleryData = [
         src: "/client/assets/images/Gallery/Screenshot 2026-05-25 132854.png",
     },
     {
+        src: "/client/assets/images/Gallery/Screenshot_2026-10-12_135637.webp",
+    },
+    {
+        src: "/client/assets/images/Gallery/Screenshot_2026-10-03_122218.webp",
+    },
+    {
+        src: "/client/assets/images/Gallery/Screenshot_2026-08-26_124508.webp",
+    },
+    {
+        src: "/client/assets/images/Gallery/Screenshot_2026-08-24_130528.webp",
+    },
+    {
+        src: "/client/assets/images/Gallery/Screenshot_2026-08-24_112434.webp",
+    },
+    {
+        src: "/client/assets/images/Gallery/Screenshot_2026-08-21_212122.webp",
+    },
+    {
+        src: "/client/assets/images/Gallery/Screenshot_2026-08-21_140137.webp",
+    },
+    {
+        src: "/client/assets/images/Gallery/Screenshot_2026-11-03_184827.webp",
+    },
+    {
+        src: "/client/assets/images/Gallery/Screenshot_2026-10-31_115219.webp",
+    },
+    {
+        src: "/client/assets/images/Gallery/Screenshot_2026-10-17_153824.webp",
+    },
+    {
         src: "/client/assets/images/Gallery/SmokeElpheltDizzy.png",
     }
     ]
