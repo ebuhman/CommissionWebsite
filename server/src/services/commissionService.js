@@ -20,7 +20,11 @@ const getNotionClient = () => {
         throw error;
     }
 
-    return new NotionClient({ auth: process.env.NOTION_API_KEY });
+    return new NotionClient({
+        auth: process.env.NOTION_API_KEY,
+        timeoutMs: INTEGRATION_TIMEOUT_MS,
+        retry: false
+    });
 };
 
 const withTimeout = (promise, label) => {
@@ -97,7 +101,7 @@ const getNotionSchema = async () => {
             let properties = database.properties || {};
             let parent = { database_id: process.env.NOTION_DATABASE_ID };
 
-            if (!Object.keys(properties).length && dataSource?.id) {
+            if (dataSource?.id) {
                 const source = await withTimeout(
                     notion.dataSources.retrieve({ data_source_id: dataSource.id }),
                     "Notion data-source schema retrieval"
@@ -129,23 +133,17 @@ const getFileExtension = (mimetype) => ({
 const buildNotionProperties = (schema, contact, details) => {
     const properties = {
         [schema.taskName.id || schema.taskName.name]: textProperty("title", "New Commission"),
-        [REQUIRED_NOTION_PROPERTIES.status]: schema.status.type === "status"
+        [schema.status.id || schema.status.name]: schema.status.type === "status"
             ? { status: { id: schema.statusOption.id } }
             : { select: { id: schema.statusOption.id } }
     };
 
-    const statusKey = schema.status.id || schema.status.name;
-    if (statusKey !== REQUIRED_NOTION_PROPERTIES.status) {
-        properties[statusKey] = properties[REQUIRED_NOTION_PROPERTIES.status];
-        delete properties[REQUIRED_NOTION_PROPERTIES.status];
-    }
-
     if (contact) {
-        properties[schema.commissioner.name] = textProperty(schema.commissioner.type, contact);
+        properties[schema.commissioner.id || schema.commissioner.name] = textProperty(schema.commissioner.type, contact);
     }
 
     if (details) {
-        properties[schema.description.name] = textProperty(schema.description.type, details);
+        properties[schema.description.id || schema.description.name] = textProperty(schema.description.type, details);
     }
 
     return properties;
@@ -215,6 +213,9 @@ const processCommission = async ({ contact, details, files }) => {
             requestId,
             provider: "notion",
             category: error.category || "unexpected",
+            errorName: error.name || "Error",
+            errorCode: error.code || undefined,
+            causeCode: error.cause?.code || undefined,
             status: error.status || undefined,
             outcomes
         });
@@ -230,6 +231,9 @@ const processCommission = async ({ contact, details, files }) => {
             requestId,
             provider: "discord",
             category: error.category || "unexpected",
+            errorName: error.name || "Error",
+            errorCode: error.code || undefined,
+            causeCode: error.cause?.code || undefined,
             status: error.status || undefined,
             outcomes
         });
@@ -245,6 +249,9 @@ const processCommission = async ({ contact, details, files }) => {
             requestId,
             provider: "notion",
             category: error.category || "unexpected",
+            errorName: error.name || "Error",
+            errorCode: error.code || undefined,
+            causeCode: error.cause?.code || undefined,
             status: error.status || undefined,
             outcomes
         });
