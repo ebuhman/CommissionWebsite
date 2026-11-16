@@ -36,6 +36,8 @@ Current success and failure messages are defined in `commissionController.js` an
 - Client assets are referenced by paths such as `/client/assets/images/...` and `client/assets/images/...`; path consistency must be checked when changing assets.
 - Uploaded files are not exposed at `/uploads`; Discord receives temporary in-memory attachments.
 - The gallery inventory includes the ten added WebP screenshots in `client/assets/images/Gallery/`, listed by `client/public/index.html` and `client/data/galleryData.js`.
+- The large gallery displays at most 20 images per page and provides accessible Previous/Next controls. The static and dynamic gallery paths share `client/js/components/GalleryPagination.js`; the static page initializes it from `client/public/index.html`, and the dynamic page initializes it from `client/pages/gallery.js` after mounting the grid.
+- Clicking or keyboard-activating a large-gallery image opens the shared accessible image modal. The modal preserves aspect ratio, has no description content, and closes with Escape, its top-right close button, or backdrop activation. Sources: `client/js/components/GalleryModal.js`, `client/public/index.html`, `client/pages/gallery.js`, and the scoped rules in `client/css/pages.css`.
 - Four stylesheets are loaded in order in `client/public/index.html`: `base.css`, `layout.css`, `components.css`, `pages.css`.
 
 ### About bio

@@ -32,6 +32,7 @@ The service retrieves the live Notion database's data-source schema on the first
 - Client API transport: `client/services/commissionApi.js`
 - Static page documents: `client/public/index.html`, `client/public/about.html`, `client/public/commissions.html`, `client/public/tos.html`
 - Static commission form enhancement: `client/js/commission-form.js`
+- Gallery pagination utility: `client/js/components/GalleryPagination.js`
 
 ## Operational limitation
 
@@ -39,7 +40,7 @@ Discord and Notion writes are not atomic. The service records redacted provider 
 
 ## Verification note
 
-This document reflects the implementation paths above and the agreed commission contract. It must be rechecked when integration ordering, storage, schema caching, or provider recovery behavior changes.
+This document reflects the implementation paths above and the agreed commission contract. It must be rechecked when integration ordering, storage, schema caching, provider recovery behavior, or gallery interaction changes.
 
 ## Upload contract verification
 
@@ -47,8 +48,6 @@ Current behavior is enforced by `server/src/routes/commissionRoutes.js` and `ser
 
 ## Gallery interaction contract
 
-The large gallery keeps its existing image inventory and layout while rendering no more than 20 images at a time. Previous/Next controls are keyboard-accessible and shared by the static gallery document and dynamic `GalleryGrid` path. This affects only gallery presentation and does not cross the backend boundary.
+The large gallery keeps its existing image inventory while rendering no more than 20 images at a time. Previous/Next controls are keyboard-accessible and shared by the static gallery document and dynamic `GalleryGrid` path. Clicking or keyboard-activating a gallery image opens the shared accessible image modal, which preserves aspect ratio and closes with Escape, its close button, or backdrop activation. Modal presentation is scoped to `.gallery-modal*` rules in `client/css/pages.css` and does not affect backend behavior.
 
-Verified against `client/public/index.html`, `client/js/components/GalleryGrid.js`, `client/js/components/GalleryPagination.js`, and the scoped gallery rules in `client/css/pages.css`.
-
-Gallery images in both the static document and dynamic `GalleryGrid` path open through the shared `client/js/components/GalleryModal.js` behavior. The modal uses delegated grid listeners, preserves image aspect ratio, supports Escape, a close button, and backdrop dismissal, and exposes an accessible dialog label. Modal presentation is scoped to `.gallery-modal*` rules in `client/css/pages.css` and does not affect backend behavior.
+Verified against `client/public/index.html`, `client/js/components/GalleryGrid.js`, `client/js/components/GalleryPagination.js`, `client/js/components/GalleryModal.js`, `client/pages/gallery.js`, and the scoped rules in `client/css/pages.css`.

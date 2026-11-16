@@ -28,7 +28,7 @@
                 </section>
                 <section class="gallery-wrapper" aria-labelledby="gallery-heading">
                     <h2 id="gallery-heading">Other Memorable Projects</h2>
-                    <div class="gallery-grid">
+                    <div class="gallery-grid" id="gallery-grid">
                         <img src="/assets/images/Gallery/AkumaElphelt.png" alt="">
                         <img src="/assets/images/Gallery/AvexSol.png" alt="">
                         <img src="/assets/images/Gallery/CowboyHatGL.png" alt="">
@@ -97,5 +97,15 @@
                 </section>
             </main>
         </div>
+        <script type="module">
+            import { paginateGalleryGrid } from "/js/components/GalleryPagination.js";
+            import { attachGalleryModal } from "/js/components/GalleryModal.js";
+
+            const galleryGrid = document.getElementById("gallery-grid");
+            if (galleryGrid) {
+                paginateGalleryGrid(galleryGrid);
+                attachGalleryModal(galleryGrid);
+            }
+        </script>
     </body>
 </html>

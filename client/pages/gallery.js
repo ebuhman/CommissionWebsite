@@ -1,5 +1,7 @@
 import { GalleryGrid } from "../js/components/GalleryGrid.js";
 import { PolaroidCard } from "../js/components/Card.js";
+import { paginateGalleryGrid } from "../js/components/GalleryPagination.js";
+import { attachGalleryModal } from "../js/components/GalleryModal.js";
 
 export const GalleryPage = () => {
     const page = document.createElement("div");
@@ -31,6 +33,8 @@ export const GalleryPage = () => {
     
     const gallery = GalleryGrid();
     galleryWrapper.append(minorHeading, gallery);
+    paginateGalleryGrid(gallery);
+    attachGalleryModal(gallery);
 
     page.append(heading, polaroidWrapper, galleryWrapper);
     return page;
