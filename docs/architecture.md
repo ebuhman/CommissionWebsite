@@ -6,11 +6,11 @@
 - `server/` contains a Node.js Express application whose entry point is `server/src/app.js`.
 - The server statically serves `client/`, mounts API routes at `/api`, and falls back HTML GET requests to `client/public/index.html`.
 - Commission images are held in memory for the request, forwarded to Discord, and are not persisted or served from a public upload directory.
-- The browser router maps `/` to Gallery, `/about` to About, `/commissions` to Commissions, and `/tos` to Terms of Service. Unknown client paths render Gallery.
+- Express serves prebuilt HTML documents: `/` -> `client/public/index.html`, `/about` -> `about.html`, `/commissions` -> `commissions.html`, and `/tos` -> `tos.html`. Unknown HTML paths fall back to the static gallery document.
 
 ## Request flow
 
-`CommissionForm.js` -> `commissionApi.js` -> `POST /api/commissions` -> Multer memory upload handling -> `commissionController.js` validation -> `commissionService.js` -> Discord attachments and Notion database page.
+`client/public/commissions.html` -> `client/js/commission-form.js` -> `commissionApi.js` -> `POST /api/commissions` -> Multer memory upload handling -> `commissionController.js` validation -> `commissionService.js` -> Discord attachments and Notion database page.
 
 The service retrieves and validates the live Notion database schema on the first submission, caches the validated schema until process restart, and omits blank Notion properties.
 
@@ -30,6 +30,8 @@ The service retrieves and validates the live Notion database schema on the first
 - Client routing: `client/main.js`
 - Commission UI: `client/pages/commissions.js`, `client/js/components/CommissionForm.js`
 - Client API transport: `client/services/commissionApi.js`
+- Static page documents: `client/public/index.html`, `client/public/about.html`, `client/public/commissions.html`, `client/public/tos.html`
+- Static commission form enhancement: `client/js/commission-form.js`
 
 ## Operational limitation
 

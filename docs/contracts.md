@@ -12,11 +12,11 @@ This is the complete contract inventory verified from the current repository, no
 
 | Browser path | Rendered page | Source |
 |---|---|---|
-| `/` | Gallery | `client/main.js`, `client/pages/gallery.js` |
-| `/about` | About | `client/main.js`, `client/pages/about.js` |
-| `/commissions` | Commissions | `client/main.js`, `client/pages/commissions.js` |
-| `/tos` | Terms of Service | `client/main.js`, `client/pages/TOS.js` |
-| Any other path | Gallery fallback | `client/main.js` |
+| `/` | Gallery | `client/public/index.html`, `server/src/app.js` |
+| `/about` | About | `client/public/about.html`, `server/src/app.js` |
+| `/commissions` | Commissions | `client/public/commissions.html`, `server/src/app.js` |
+| `/tos` | Terms of Service | `client/public/tos.html`, `server/src/app.js` |
+| Any other HTML path | Gallery fallback | `client/public/index.html`, `server/src/app.js` |
 
 ## Commission payload
 

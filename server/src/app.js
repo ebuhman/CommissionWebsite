@@ -13,7 +13,15 @@ app.use(express.json());
 
 // Path to client files
 const clientPath = path.join(__dirname, "../../client");
-const indexPath = path.join(clientPath, "public/index.html");
+const publicPath = path.join(clientPath, "public");
+const indexPath = path.join(publicPath, "index.html");
+
+const staticPages = {
+    "/": "index.html",
+    "/about": "about.html",
+    "/commissions": "commissions.html",
+    "/tos": "tos.html"
+};
 
 // Serve frontend files
 app.use(express.static(clientPath));
@@ -21,8 +29,12 @@ app.use(express.static(clientPath));
 // API routes
 app.use("/api", commissionRoutes);
 
-// Serve the frontend for browser routes
+// Serve the prebuilt document for each browser route.
 app.use((req, res, next) => {
+    if (req.method === "GET" && req.accepts("html") && staticPages[req.path]) {
+        return res.sendFile(path.join(publicPath, staticPages[req.path]));
+    }
+
     if (req.method === "GET" && req.accepts("html")) {
         return res.sendFile(indexPath);
     }

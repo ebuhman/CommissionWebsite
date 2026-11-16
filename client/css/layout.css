@@ -20,9 +20,11 @@
 }
 
 /* All nav buttons share this base */
-.site-nav button {
+.site-nav button,
+.site-nav a {
   all: unset;
   cursor: pointer;
+  text-decoration: none;
   font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 500;
@@ -36,13 +38,16 @@
 }
 
 .site-nav button:hover,
-.site-nav button.active {
+.site-nav button.active,
+.site-nav a:hover,
+.site-nav a.active {
   color: var(--burgundy);
   border-bottom-color: var(--rose-soft);
 }
 
 /* First button = wordmark / logo (Home) */
-.site-nav button:first-child {
+.site-nav button:first-child,
+.site-nav a:first-child {
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 600;
@@ -54,7 +59,8 @@
   border-bottom: none;
 }
 
-.site-nav button:first-child:hover {
+.site-nav button:first-child:hover,
+.site-nav a:first-child:hover {
   color: var(--rose-deep);
   border-bottom: none;
 }

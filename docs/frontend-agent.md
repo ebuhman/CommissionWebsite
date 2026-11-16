@@ -3,6 +3,7 @@
 Scope: browser routing, page composition, components, client data, and API calls.
 
 - Keep page construction compatible with the route map in `client/main.js`; a new page requires a route decision and a direct navigation path.
+- Browser pages are delivered as static documents from `client/public`; new or changed pages must update the explicit mappings in `server/src/app.js` and preserve direct-link behavior.
 - Use DOM text APIs (`textContent`) for user-controlled or data-driven text. Do not introduce unsafe HTML injection.
 - Keep component responsibilities narrow: page composition in `client/pages`, reusable DOM in `client/js/components`, transport in `client/services`, content in `client/data`.
 - Do not rename form fields without updating the server contract and `docs/contracts.md`.
