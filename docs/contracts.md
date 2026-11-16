@@ -34,8 +34,13 @@ Current success and failure messages are defined in `commissionController.js` an
 
 - Client assets are referenced by paths such as `/client/assets/images/...` and `client/assets/images/...`; path consistency must be checked when changing assets.
 - Uploaded files are not exposed at `/uploads`; Discord receives temporary in-memory attachments.
+- The gallery inventory includes the ten added WebP screenshots in `client/assets/images/Gallery/`, listed by `client/public/index.html` and `client/data/galleryData.js`.
 - Four stylesheets are loaded in order in `client/public/index.html`: `base.css`, `layout.css`, `components.css`, `pages.css`.
 - The Terms of Service content panel uses the visible `TOS` tag; its implementation sources are `client/public/tos.html` and `client/pages/TOS.js`.
+
+## Gallery inventory change
+
+The ten user-provided WebP screenshots were copied into `client/assets/images/Gallery/` and added to both the static gallery document and gallery data source. This affects only gallery content and asset delivery; routes, layout, styling, and backend behavior are unchanged. Verified by checking all ten files exist and by `git diff --check` on 2026-11-16.
 
 ## Environment and external integrations
 
