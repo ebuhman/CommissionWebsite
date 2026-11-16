@@ -2,6 +2,7 @@ const express = require("express");
 const multer = require("multer");
 const router = express.Router();
 const handleCommission = require("../controllers/commissionController");
+const { requireIdempotencyKey } = require("../services/submissionProtection");
 
 const ALLOWED_MIME_TYPES = new Set([
     "image/png",
@@ -13,7 +14,7 @@ const upload = multer({
     storage: multer.memoryStorage(),
     limits: {
         files: 5,
-        fileSize: 50 * 1024 * 1024
+        fileSize: 5 * 1024 * 1024
     },
     fileFilter: (req, file, callback) => {
         if (!ALLOWED_MIME_TYPES.has(file.mimetype)) {
@@ -26,6 +27,6 @@ const upload = multer({
     }
 });
 
-router.post("/commissions", upload.array("image", 5), handleCommission);
+router.post("/commissions", requireIdempotencyKey, upload.array("image", 5), handleCommission);
 
 module.exports = router;

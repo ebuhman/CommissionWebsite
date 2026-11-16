@@ -1,7 +1,10 @@
-export const submitCommission = async (data) => {
+export const submitCommission = async (data, idempotencyKey) => {
     try {
         const response = await fetch("/api/commissions", {
             method: "POST",
+            headers: {
+                "Idempotency-Key": idempotencyKey
+            },
             body: data
         });
 
@@ -18,7 +21,10 @@ export const submitCommission = async (data) => {
         if (!response.ok || !result || result.success !== true) {
             return {
                 success: false,
-                message: "There was an error with your submission."
+                status: response.status,
+                message: (response.status === 409 || response.status === 429) && result?.message
+                    ? result.message
+                    : "There was an error with your submission."
             };
         }
 

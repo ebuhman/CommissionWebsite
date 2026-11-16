@@ -8,6 +8,9 @@ const commissionRoutes = require("./routes/commissionRoutes");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Render's single public proxy hop is trusted so req.ip identifies the client.
+app.set("trust proxy", 1);
+
 // Parse JSON requests
 app.use(express.json());
 
