@@ -1,4 +1,5 @@
 const express = require("express");
+const multer = require("multer");
 const path = require("path");
 require("dotenv").config();
 
@@ -10,16 +11,12 @@ const PORT = process.env.PORT || 3000;
 // Parse JSON requests
 app.use(express.json());
 
-// Paths to client files and uploaded images
+// Path to client files
 const clientPath = path.join(__dirname, "../../client");
 const indexPath = path.join(clientPath, "public/index.html");
-const uploadsPath = path.join(__dirname, "../uploads");
 
 // Serve frontend files
 app.use(express.static(clientPath));
-
-// Serve uploaded images
-app.use("/uploads", express.static(uploadsPath));
 
 // API routes
 app.use("/api", commissionRoutes);
@@ -35,9 +32,28 @@ app.use((req, res, next) => {
 
 // Error handler
 app.use((error, req, res, next) => {
-    console.error(error);
+    console.error("Request failure", {
+        category: error.code || "unexpected"
+    });
 
-    res.status(500).json({
+    if (error.code === "INVALID_FILE_TYPE") {
+        return res.status(400).json({
+            success: false,
+            message: "Only PNG, JPEG, and WebP images are allowed"
+        });
+    }
+
+    if (error instanceof multer.MulterError) {
+        const message = error.code === "LIMIT_FILE_SIZE"
+            ? "File too large"
+            : ["LIMIT_FILE_COUNT", "LIMIT_UNEXPECTED_FILE"].includes(error.code)
+                ? "Only up to five PNG, JPEG, or WebP images are allowed"
+                : "Invalid file upload";
+
+        return res.status(400).json({ success: false, message });
+    }
+
+    return res.status(500).json({
         success: false,
         message: "Internal server error"
     });

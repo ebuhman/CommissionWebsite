@@ -6,7 +6,7 @@ This is the complete contract inventory verified from the current repository, no
 
 | Method | Path | Current behavior | Success | Known error behavior | Source |
 |---|---|---|---|---|---|
-| `POST` | `/api/commissions` | Accepts multipart form data with text fields `name`, `contact`, optional `details`, and files under field `image`. Multer is configured with `upload.array("image", 5)`. | `201` with `{ success: true, message: "Commission processed" }` when the service succeeds. | `400` for missing `name`/`contact`, file over 50 MiB, or non-image MIME type. `500` for service failure or controller exception. Multer errors are handled by the global error handler and become generic `500`. | `server/src/routes/commissionRoutes.js`, `server/src/controllers/commissionController.js` |
+| `POST` | `/api/commissions` | Accepts multipart form data with text fields `name`, `contact`, optional `details`, and up to five files under repeated field `image`. Files are held in memory, forwarded to Discord, and not retained or publicly served. | `201` with `{ success: true, message: "Commission processed" }` only after Discord and Notion succeed. | `400` for missing `name`/`contact`, more than five files, files over 50 MiB, or MIME types other than PNG/JPEG/WebP. `502` for required Discord/Notion failure. `500` for unexpected controller failure. | `server/src/routes/commissionRoutes.js`, `server/src/controllers/commissionController.js`, `server/src/services/commissionService.js` |
 
 ## Client routes
 
@@ -23,8 +23,8 @@ This is the complete contract inventory verified from the current repository, no
 - `name`: required non-empty client string; server checks truthiness only.
 - `contact`: required non-empty client string; server checks truthiness only.
 - `details`: optional client string, passed through to the service.
-- `image`: zero or one file from the current client; server accepts up to five files under this field.
-- Server file checks: each file must have a MIME type starting with `image/` and be no larger than 50 MiB.
+- `image`: zero through five files from the client, appended as repeated multipart fields.
+- Server file checks: each file must declare exactly `image/png`, `image/jpeg`, or `image/webp` and be no larger than 50 MiB; uploads use in-memory storage and are not retained.
 
 ## Response messages
 
@@ -33,18 +33,21 @@ Current success and failure messages are defined in `commissionController.js` an
 ## Static asset contracts
 
 - Client assets are referenced by paths such as `/client/assets/images/...` and `client/assets/images/...`; path consistency must be checked when changing assets.
-- Uploaded files are exposed at `/uploads/<filename>` by `server/src/app.js`.
+- Uploaded files are not exposed at `/uploads`; Discord receives temporary in-memory attachments.
 - Four stylesheets are loaded in order in `client/public/index.html`: `base.css`, `layout.css`, `components.css`, `pages.css`.
 
 ## Environment and external integrations
 
 - `PORT` is read by `server/src/app.js`, defaulting to `3000`.
-- `DISCORD_WEBHOOK` is referenced by `server/src/services/commissionService.js`, but no declaration or loading path is present in the verified repository. This is an unresolved runtime dependency, not a confirmed working environment variable.
+- `DISCORD_WEBHOOK`, `NOTION_API_KEY`, and `NOTION_DATABASE_ID` are loaded server-side from environment configuration by `server/src/services/commissionService.js`; secret values must remain in the ignored `server/.env` file or deployment environment.
+- On the first submission, the service retrieves and validates the live Notion database schema, then caches the validated schema until process restart. It writes `Task name` = `New Commission`, `Status` = `Not started`, `Commissioner` = `contact`, and `Description` = `details`; blank properties are omitted.
 - Google Fonts are loaded from `fonts.googleapis.com` in `client/public/index.html`.
 
 ## Required invariants
 
 - The client field names and server destructuring must remain aligned.
 - `POST /api/commissions` must not report success when the webhook operation fails.
+- `POST /api/commissions` must not report success when either Discord or Notion fails.
+- Partial provider success is recorded in redacted server diagnostics and returned as failure. Automatic retries are intentionally disabled; maintainers must inspect the provider that succeeded and manually create or reconcile the missing record.
 - User-provided text must not be interpolated into HTML without safe text APIs.
 - Terms of Service and pricing copy must not be changed as incidental UI cleanup.
