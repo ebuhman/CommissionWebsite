@@ -1,0 +1,14 @@
+# Frontend Agent Laws
+
+Scope: browser routing, page composition, components, client data, and API calls.
+
+- Keep page construction compatible with the route map in `client/main.js`; a new page requires a route decision and a direct navigation path.
+- Use DOM text APIs (`textContent`) for user-controlled or data-driven text. Do not introduce unsafe HTML injection.
+- Keep component responsibilities narrow: page composition in `client/pages`, reusable DOM in `client/js/components`, transport in `client/services`, content in `client/data`.
+- Do not rename form fields without updating the server contract and `docs/contracts.md`.
+- Client validation is for immediate feedback only; never remove server validation because the browser validates first.
+- Commission submission must handle network rejection, non-JSON responses, unsuccessful JSON responses, and duplicate submission state. The current implementation does not fully do this; improvements must preserve the success/failure contract.
+- Asset path changes must be checked against the static root configured in `server/src/app.js`.
+- When changing pricing, gallery inventory, About links, or Terms of Service, treat the data/copy as user-facing product behavior and test the affected page.
+
+Primary sources: `client/main.js`, `client/pages`, `client/js/components`, `client/services/commissionApi.js`, `client/data`, `client/public/index.html`.
