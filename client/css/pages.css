@@ -178,7 +178,7 @@
 .gallery-modal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(61, 32, 48, 0.76);
+  background: transparent;
 }
 
 .gallery-modal__dialog {
