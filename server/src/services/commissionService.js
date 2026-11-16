@@ -36,15 +36,27 @@ const withTimeout = (promise, label) => {
     return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 };
 
-const getNotionProperty = (properties, name) => {
-    const property = properties[name];
-    if (!property) {
+const getNotionProperty = (properties, name, compatibleTypes = []) => {
+    const exactProperty = properties[name];
+    if (exactProperty && (!compatibleTypes.length || compatibleTypes.includes(exactProperty.type))) {
+        return { name, ...exactProperty };
+    }
+
+    const compatibleProperty = Object.entries(properties).find(([propertyName, property]) => (
+        propertyName.trim() === name && compatibleTypes.includes(property.type)
+    ));
+
+    if (compatibleProperty) {
+        return { name: compatibleProperty[0], ...compatibleProperty[1] };
+    }
+
+    if (!exactProperty) {
         const error = new Error(`Required Notion property is missing: ${name}`);
         error.category = "notion-schema";
         throw error;
     }
 
-    return property;
+    throw Object.assign(new Error(`Notion property has an incompatible type: ${name}`), { category: "notion-schema" });
 };
 
 const getSelectOptions = (property) => {
@@ -60,33 +72,17 @@ const getSelectOptions = (property) => {
 };
 
 const validateNotionSchema = (properties) => {
-    const taskName = getNotionProperty(properties, REQUIRED_NOTION_PROPERTIES.taskName);
-    const status = getNotionProperty(properties, REQUIRED_NOTION_PROPERTIES.status);
-    const commissioner = getNotionProperty(properties, REQUIRED_NOTION_PROPERTIES.commissioner);
-    const description = getNotionProperty(properties, REQUIRED_NOTION_PROPERTIES.description);
-
-    if (taskName.type !== "title") {
-        throw Object.assign(new Error("Task name has an incompatible Notion type"), { category: "notion-schema" });
-    }
-
-    if (!["status", "select"].includes(status.type)) {
-        throw Object.assign(new Error("Status has an incompatible Notion type"), { category: "notion-schema" });
-    }
-
-    if (commissioner.type !== "rich_text") {
-        throw Object.assign(new Error("Commissioner has an incompatible Notion type"), { category: "notion-schema" });
-    }
-
-    if (description.type !== "rich_text") {
-        throw Object.assign(new Error("Description has an incompatible Notion type"), { category: "notion-schema" });
-    }
+    const taskName = getNotionProperty(properties, REQUIRED_NOTION_PROPERTIES.taskName, ["title"]);
+    const status = getNotionProperty(properties, REQUIRED_NOTION_PROPERTIES.status, ["status", "select"]);
+    const commissioner = getNotionProperty(properties, REQUIRED_NOTION_PROPERTIES.commissioner, ["rich_text"]);
+    const description = getNotionProperty(properties, REQUIRED_NOTION_PROPERTIES.description, ["rich_text"]);
 
     const statusOption = getSelectOptions(status).find(option => option.name === "Not started");
     if (!statusOption) {
         throw Object.assign(new Error("Not started is not an available Notion status option"), { category: "notion-schema" });
     }
 
-    return { taskName, status, commissioner, description };
+    return { taskName, status, statusOption, commissioner, description };
 };
 
 const getNotionSchema = async () => {
@@ -97,7 +93,20 @@ const getNotionSchema = async () => {
                 notion.databases.retrieve({ database_id: process.env.NOTION_DATABASE_ID }),
                 "Notion schema retrieval"
             );
-            return validateNotionSchema(database.properties || {});
+            const dataSource = database.data_sources?.[0];
+            let properties = database.properties || {};
+            let parent = { database_id: process.env.NOTION_DATABASE_ID };
+
+            if (!Object.keys(properties).length && dataSource?.id) {
+                const source = await withTimeout(
+                    notion.dataSources.retrieve({ data_source_id: dataSource.id }),
+                    "Notion data-source schema retrieval"
+                );
+                properties = source.properties || {};
+                parent = { data_source_id: dataSource.id };
+            }
+
+            return { ...validateNotionSchema(properties), parent };
         })().catch(error => {
             notionSchemaPromise = undefined;
             throw error;
@@ -119,18 +128,24 @@ const getFileExtension = (mimetype) => ({
 
 const buildNotionProperties = (schema, contact, details) => {
     const properties = {
-        [REQUIRED_NOTION_PROPERTIES.taskName]: textProperty("title", "New Commission"),
+        [schema.taskName.id || schema.taskName.name]: textProperty("title", "New Commission"),
         [REQUIRED_NOTION_PROPERTIES.status]: schema.status.type === "status"
-            ? { status: { name: "Not started" } }
-            : { select: { name: "Not started" } }
+            ? { status: { id: schema.statusOption.id } }
+            : { select: { id: schema.statusOption.id } }
     };
 
+    const statusKey = schema.status.id || schema.status.name;
+    if (statusKey !== REQUIRED_NOTION_PROPERTIES.status) {
+        properties[statusKey] = properties[REQUIRED_NOTION_PROPERTIES.status];
+        delete properties[REQUIRED_NOTION_PROPERTIES.status];
+    }
+
     if (contact) {
-        properties[REQUIRED_NOTION_PROPERTIES.commissioner] = textProperty(schema.commissioner.type, contact);
+        properties[schema.commissioner.name] = textProperty(schema.commissioner.type, contact);
     }
 
     if (details) {
-        properties[REQUIRED_NOTION_PROPERTIES.description] = textProperty(schema.description.type, details);
+        properties[schema.description.name] = textProperty(schema.description.type, details);
     }
 
     return properties;
@@ -183,7 +198,7 @@ const createNotionPage = async ({ contact, details }) => {
     const notion = getNotionClient();
     const schema = await getNotionSchema();
     return withTimeout(notion.pages.create({
-        parent: { database_id: process.env.NOTION_DATABASE_ID },
+        parent: schema.parent,
         properties: buildNotionProperties(schema, contact, details)
     }), "Notion page creation");
 };

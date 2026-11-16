@@ -40,7 +40,7 @@ Current success and failure messages are defined in `commissionController.js` an
 
 - `PORT` is read by `server/src/app.js`, defaulting to `3000`.
 - `DISCORD_WEBHOOK`, `NOTION_API_KEY`, and `NOTION_DATABASE_ID` are loaded server-side from environment configuration by `server/src/services/commissionService.js`; secret values must remain in the ignored `server/.env` file or deployment environment.
-- On the first submission, the service retrieves and validates the live Notion database schema, then caches the validated schema until process restart. It writes `Task name` = `New Commission`, `Status` = `Not started`, `Commissioner` = `contact`, and `Description` = `details`; blank properties are omitted.
+- On the first submission, the service retrieves and validates the live Notion data-source schema, then caches the validated schema until process restart. It writes `Task name` = `New Commission`, `Status` = `Not started`, the live compatible Rich Text commissioner property = `contact`, and `Description` = `details`; blank properties are omitted.
 - Google Fonts are loaded from `fonts.googleapis.com` in `client/public/index.html`.
 
 ## Required invariants

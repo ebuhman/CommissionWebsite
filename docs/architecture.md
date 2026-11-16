@@ -12,7 +12,7 @@
 
 `client/public/commissions.html` -> `client/js/commission-form.js` -> `commissionApi.js` -> `POST /api/commissions` -> Multer memory upload handling -> `commissionController.js` validation -> `commissionService.js` -> Discord attachments and Notion database page.
 
-The service retrieves and validates the live Notion database schema on the first submission, caches the validated schema until process restart, and omits blank Notion properties.
+The service retrieves the live Notion database's data-source schema on the first submission, caches the validated schema until process restart, and omits blank Notion properties. The contact string is written to the compatible Rich Text commissioner property exposed by the live schema.
 
 ## Trust boundaries
 
