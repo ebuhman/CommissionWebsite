@@ -118,6 +118,10 @@
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
+.gallery-grid img[hidden] {
+  display: none;
+}
+
 .gallery-grid img:hover {
   opacity: 0.88;
   transform: scale(1.01);
