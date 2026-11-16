@@ -190,7 +190,8 @@
   width: min(94vw, 1100px);
   height: min(90vh, 850px);
   padding: var(--space-lg);
-  background: var(--page-bg);
+  background: var(--rose-mist);
+  background-image: none;
   box-shadow: 0 1rem 3rem rgba(61, 32, 48, 0.28);
 }
 
