@@ -63,6 +63,8 @@ body {
   line-height: 1.8;
   color: var(--burgundy-mid);
   background-color: var(--page-bg);
+  background-image: radial-gradient(circle, rgba(192, 96, 128, 0.42) 1.35px, transparent 1.45px);
+  background-size: 18px 18px;
   min-height: 100vh;
 }
 

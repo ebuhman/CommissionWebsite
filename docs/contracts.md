@@ -35,6 +35,7 @@ Current success and failure messages are defined in `commissionController.js` an
 - Client assets are referenced by paths such as `/client/assets/images/...` and `client/assets/images/...`; path consistency must be checked when changing assets.
 - Uploaded files are not exposed at `/uploads`; Discord receives temporary in-memory attachments.
 - Four stylesheets are loaded in order in `client/public/index.html`: `base.css`, `layout.css`, `components.css`, `pages.css`.
+- The Terms of Service content panel uses the visible `TOS` tag; its implementation sources are `client/public/tos.html` and `client/pages/TOS.js`.
 
 ## Environment and external integrations
 

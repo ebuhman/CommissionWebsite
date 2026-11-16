@@ -4,7 +4,7 @@ export const TermsOfService = () => {
 
     const descriptionPanel = document.createElement("div");
     descriptionPanel.classList.add("content-panel");
-    descriptionPanel.setAttribute("data-tag", "Bio");
+    descriptionPanel.setAttribute("data-tag", "TOS");
 
     const addHeading = (text) => {
         const heading = document.createElement("h3");

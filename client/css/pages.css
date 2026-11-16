@@ -153,6 +153,11 @@
 .commission-page .pricing {
   grid-area: pricing;
   margin-bottom: 0;
+  padding: var(--space-md);
+  background: var(--surface);
+  border: 1px solid var(--rose-blush);
+  border-top: 2px solid var(--rose-soft);
+  border-radius: var(--radius-md);
 }
  
 .commission-page .recolor-card   { grid-area: recolor; }
