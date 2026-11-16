@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Commissions | Maccaoiato</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/layout.css"><link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/pages.css">
+</head>
+<body><div id="app">
+    <nav class="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/about">About</a><a href="/commissions">Commission Me</a><a href="/tos">Terms of Service</a></nav>
+    <main class="page commission-page">
+        <h1 class="page-heading">Commissions</h1>
+        <section class="pricing" aria-label="Commission pricing">
+            <div class="pricing-row table-header"><div class="header-title">Service</div><div class="header-price">Pricing</div><div class="header-description">Details</div></div>
+            <div class="pricing-row"><div class="pricing-title">Recolor</div><div class="pricing-price">$20-25</div><div class="pricing-description">Includes base texture adjustments and recolor. Price depending on complexity, including material edits.</div></div>
+            <div class="pricing-row"><div class="pricing-title">Minor Mesh Model</div><div class="pricing-price">$20-30</div><div class="pricing-description">Minor mesh edits or additions.</div></div>
+            <div class="pricing-row"><div class="pricing-title">Major Mesh Model</div><div class="pricing-price">$70-90</div><div class="pricing-description">Major mesh edits, up to but not including a full body replacement</div></div>
+            <div class="pricing-row"><div class="pricing-title">Full Body Mesh Model</div><div class="pricing-price">100+</div><div class="pricing-description">Full body rework, including whole costume overhauls and full body replacement. Price depending entirely on complexity.</div></div>
+        </section>
+        <div class="dz-polaroid recolor-card"><img class="polaroid__image" src="/assets/images/CommissionPage/Recolor.png" alt="Recolor example"><span class="polaroid__caption">Recolor</span></div>
+        <div class="dz-polaroid minormesh-card"><img class="polaroid__image" src="/assets/images/CommissionPage/MinorMesh.png" alt="Minor mesh example"><span class="polaroid__caption">Minor Mesh</span></div>
+        <div class="dz-polaroid fullbody-card"><img class="polaroid__image" src="/assets/images/CommissionPage/FullBodyMesh.png" alt="Full body mesh example"><span class="polaroid__caption">Full Body Mesh</span></div>
+        <form class="commission-form" id="commission-form" novalidate>
+            <div id="api-error" class="error-message" role="alert"></div>
+            <label for="commission-name">Name or tag</label><input id="commission-name" name="name" type="text" autocomplete="name" placeholder="Your tag or name to go by" aria-describedby="name-error"><div id="name-error" class="error-message"></div>
+            <label for="commission-contact">Contact</label><input id="commission-contact" name="contact" type="text" autocomplete="off" placeholder="Your Discord or Twitter" aria-describedby="contact-error"><div id="contact-error" class="error-message"></div>
+            <label for="commission-details">Commission details</label><textarea id="commission-details" name="details" placeholder="Description of your commission"></textarea>
+            <label for="commission-images">Reference images</label><input id="commission-images" name="image" type="file" multiple accept="image/png,image/jpeg,image/webp" aria-describedby="image-guidance image-error"><div id="image-guidance" class="form-guidance">Optional. Add up to 5 PNG, JPEG, or WebP images.</div><div id="image-error" class="error-message"></div>
+            <div id="form-status" class="form-guidance" aria-live="polite"></div><button type="submit">Submit</button>
+        </form>
+    </main>
+    <script type="module" src="/js/commission-form.js"></script>
+</div></body>
+</html>

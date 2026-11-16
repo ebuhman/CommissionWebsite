@@ -274,6 +274,17 @@
   resize: vertical;
 }
 
+.commission-form label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--burgundy-mid);
+}
+
+.form-guidance {
+  font-size: 0.78rem;
+  color: var(--ink-light);
+}
+
 .commission-form input::placeholder,
 .commission-form textarea::placeholder {
   color: var(--ink-light);
@@ -313,6 +324,11 @@
 
 .commission-form button[type="submit"]:active {
   transform: translateY(0);
+}
+
+.commission-form button[type="submit"]:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 /* Inline field validation error — CommissionForm.js (.error-message) */

@@ -5,20 +5,19 @@ These are observations from the current code, not fixes made by the documentatio
 ## Confirmed gaps
 
 - `server/src/validators/commissionValidator.js` is empty and is not imported by the route or controller.
-- `server/src/services/commissionService.js` references `DISCORD_WEBHOOK` without declaring it or reading it from `process.env`; the commission path is therefore not verified to run successfully.
-- `BASE_URL` is hard-coded to `http://localhost:3000`.
-- `server/src/services/commissionService.js` logs submitted name, contact, details, and generated file URLs.
-- `/uploads` is publicly served and has no authorization or retention policy.
-- The browser allows one selected image, while Multer accepts up to five files.
+- The commission integrations require valid `DISCORD_WEBHOOK`, `NOTION_API_KEY`, and `NOTION_DATABASE_ID` values in the runtime environment; live provider access is not verified in this repository.
+- `server/src/services/commissionService.js` records redacted provider outcomes, but dual-provider operations are not atomic. If one provider succeeds and the other fails, automatic retries are disabled and manual reconciliation is required.
+- The live Notion database schema and `Not started` option are validated on the first submission and cached until process restart; configuration/schema failures remain runtime failures until corrected.
+- The browser and server now support up to five selected images, but browser-declared MIME types are not a substitute for binary content-signature validation in a hardened deployment.
 - There is no root `package.json`, no client package manifest, and no test script in `server/package.json`.
-- The commission form has no visible labels, loading/disabled state, or explicit handling for a rejected fetch/invalid JSON response.
+- The static commission form now has labels, loading/disabled state, and explicit handling for rejected fetches and invalid JSON responses; visual browser testing remains manual because no test harness exists.
 - No CI, deployment, database, authentication, monitoring, backup, or rollback configuration is present.
 - Several gallery entries use dates later than the repository context date; whether those are intentional filenames or future-dated content is unknown.
 
 ## Unknowns requiring a human decision
 
 - Intended hosting provider and production URL.
-- Whether uploaded reference images should be public, private, retained, or deleted after forwarding.
+- Whether binary image signature validation should be added beyond the exact multipart MIME allowlist.
 - Required Discord webhook payload format and whether image attachments must be delivered.
 - Whether commission submissions need persistence beyond Discord.
 - Supported browsers and accessibility conformance target.

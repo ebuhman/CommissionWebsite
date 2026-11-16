@@ -1,11 +1,10 @@
 const processCommission = require("../services/commissionService");
 
 const commissionController = async (req, res) => {
+    const files = req.files || [];
+
     try {
         const { name, contact, details } = req.body;
-        const files = req.files || [];
-
-        const MAX_SIZE = 50 * 1024 * 1024;
 
         if (!name || !contact) {
             return res.status(400).json({
@@ -15,17 +14,10 @@ const commissionController = async (req, res) => {
         }
 
         for (const file of files) {
-            if (file.size > MAX_SIZE) {
+            if (!["image/png", "image/jpeg", "image/webp"].includes(file.mimetype)) {
                 return res.status(400).json({
                     success: false,
-                    message: "File too large"
-                });
-            }
-
-            if (!file.mimetype.startsWith("image/")) {
-                return res.status(400).json({
-                    success: false,
-                    message: "Only image files are allowed"
+                    message: "Only PNG, JPEG, and WebP images are allowed"
                 });
             }
         }
@@ -38,17 +30,24 @@ const commissionController = async (req, res) => {
         });
 
         if (!result.success) {
-            return res.status(500).json(result);
+            return res.status(502).json(result);
         }
 
-        return res.status(201).json(result);
+        return res.status(result.success ? 201 : 502).json(result);
     } catch (error) {
-        console.error("Controller error:", error);
+        console.error("Commission controller failure", {
+            requestId: error.requestId || "unassigned",
+            category: error.category || "unexpected"
+        });
 
         return res.status(500).json({
             success: false,
-            message: "Something went wrong"
+            message: "Commission could not be processed"
         });
+    } finally {
+        for (const file of files) {
+            file.buffer = null;
+        }
     }
 };
 

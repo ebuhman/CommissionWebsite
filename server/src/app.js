@@ -1,4 +1,5 @@
 const express = require("express");
+const multer = require("multer");
 const path = require("path");
 require("dotenv").config();
 
@@ -10,22 +11,30 @@ const PORT = process.env.PORT || 3000;
 // Parse JSON requests
 app.use(express.json());
 
-// Paths to client files and uploaded images
+// Path to client files
 const clientPath = path.join(__dirname, "../../client");
-const indexPath = path.join(clientPath, "public/index.html");
-const uploadsPath = path.join(__dirname, "../uploads");
+const publicPath = path.join(clientPath, "public");
+const indexPath = path.join(publicPath, "index.html");
+
+const staticPages = {
+    "/": "index.html",
+    "/about": "about.html",
+    "/commissions": "commissions.html",
+    "/tos": "tos.html"
+};
 
 // Serve frontend files
 app.use(express.static(clientPath));
 
-// Serve uploaded images
-app.use("/uploads", express.static(uploadsPath));
-
 // API routes
 app.use("/api", commissionRoutes);
 
-// Serve the frontend for browser routes
+// Serve the prebuilt document for each browser route.
 app.use((req, res, next) => {
+    if (req.method === "GET" && req.accepts("html") && staticPages[req.path]) {
+        return res.sendFile(path.join(publicPath, staticPages[req.path]));
+    }
+
     if (req.method === "GET" && req.accepts("html")) {
         return res.sendFile(indexPath);
     }
@@ -35,9 +44,28 @@ app.use((req, res, next) => {
 
 // Error handler
 app.use((error, req, res, next) => {
-    console.error(error);
+    console.error("Request failure", {
+        category: error.code || "unexpected"
+    });
 
-    res.status(500).json({
+    if (error.code === "INVALID_FILE_TYPE") {
+        return res.status(400).json({
+            success: false,
+            message: "Only PNG, JPEG, and WebP images are allowed"
+        });
+    }
+
+    if (error instanceof multer.MulterError) {
+        const message = error.code === "LIMIT_FILE_SIZE"
+            ? "File too large"
+            : ["LIMIT_FILE_COUNT", "LIMIT_UNEXPECTED_FILE"].includes(error.code)
+                ? "Only up to five PNG, JPEG, or WebP images are allowed"
+                : "Invalid file upload";
+
+        return res.status(400).json({ success: false, message });
+    }
+
+    return res.status(500).json({
         success: false,
         message: "Internal server error"
     });
