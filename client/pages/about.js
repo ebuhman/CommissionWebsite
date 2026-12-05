@@ -40,10 +40,18 @@ export const AboutPage = () => {
     descriptionPanel.classList.add("content-panel");
     descriptionPanel.setAttribute("data-tag", "Bio");
  
-    const description = document.createElement("p");
-    description.textContent = "Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos. Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.";
- 
-    descriptionPanel.append(description);
+    const descriptionParagraphs = [
+        "HI! You can call me Maccaoiato or Hannah ^.^",
+        "I'm a modder and artist from Germany currently based in Idaho and I specialize in Mods for Fighting Games like Guilty Gear Strive or Tokon! I do everything from Recolors, Mesh mods, Materials or sound editing! I've started making mods in 2023 and made over 300 mods since then (Elphelt and Dizzy are my favs!) :D You can see a bunch of them here or on my Gamebanana or Twitter.",
+        "Thank you for considering me and checking out my stuff <3",
+        "Feel free to reach out to me on my platforms if there's anything you need or have questions about ^.^"
+    ];
+
+    descriptionParagraphs.forEach((text) => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        descriptionPanel.append(paragraph);
+    });
  
     const twitter = document.createElement("a");
     twitter.href = "https://x.com/Maccaoiato";

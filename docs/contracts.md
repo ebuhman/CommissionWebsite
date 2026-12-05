@@ -37,6 +37,12 @@ Current success and failure messages are defined in `commissionController.js` an
 - Uploaded files are not exposed at `/uploads`; Discord receives temporary in-memory attachments.
 - Four stylesheets are loaded in order in `client/public/index.html`: `base.css`, `layout.css`, `components.css`, `pages.css`.
 
+### About bio
+
+Current behavior: the About page displays the user-provided Maccaoiato/Hannah biography in both the static document and dynamic page implementation, using paragraph text nodes without changing the existing layout, links, or styling. Sources: `client/public/about.html` and `client/pages/about.js`.
+
+Intended behavior: keep the biography synchronized across those two implementations when the About copy changes. Blast radius: About page content only; no backend route, payload, or integration behavior changes. Verified by source inspection and the static-page smoke check for `/about`.
+
 ## Environment and external integrations
 
 - `PORT` is read by `server/src/app.js`, defaulting to `3000`.
