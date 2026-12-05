@@ -2,6 +2,7 @@ import { submitCommission } from "../../services/commissionApi.js";
 
 const ACCEPTED_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 const MAX_IMAGE_COUNT = 5;
+const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
 
 export const CommissionForm = () => {
     const form = document.createElement("form");
@@ -56,7 +57,7 @@ export const CommissionForm = () => {
     referenceLabel.textContent = "Reference images";
 
     const imageGuidance = document.createElement("div");
-    imageGuidance.textContent = "Optional. Add up to 5 PNG, JPEG, or WebP images.";
+    imageGuidance.textContent = "Optional. Add up to 5 PNG, JPEG, or WebP images, 5 MiB or smaller each.";
     imageGuidance.classList.add("form-guidance");
 
     const nameError = document.createElement("div");
@@ -103,6 +104,10 @@ export const CommissionForm = () => {
         const invalidFile = files.find((file) => !ACCEPTED_IMAGE_TYPES.includes(file.type));
         if (invalidFile) {
             return "Images must be PNG, JPEG, or WebP files.";
+        }
+
+        if (files.some((file) => file.size > MAX_IMAGE_SIZE_BYTES)) {
+            return "Each image must be 5 MiB or smaller.";
         }
 
         return "";

@@ -1,15 +1,21 @@
 const express = require("express");
 const multer = require("multer");
 const path = require("path");
-require("dotenv").config();
+require("dotenv").config({ path: path.join(__dirname, "../.env") });
 
 const commissionRoutes = require("./routes/commissionRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const HOST = "0.0.0.0";
 
 // Parse JSON requests
 app.use(express.json());
+
+// Lightweight process health check for local and hosted probes.
+app.get("/healthz", (req, res) => {
+    res.status(200).json({ status: "ok" });
+});
 
 // Path to client files
 const clientPath = path.join(__dirname, "../../client");
@@ -57,7 +63,7 @@ app.use((error, req, res, next) => {
 
     if (error instanceof multer.MulterError) {
         const message = error.code === "LIMIT_FILE_SIZE"
-            ? "File too large"
+            ? "Each image must be 5 MiB or smaller"
             : ["LIMIT_FILE_COUNT", "LIMIT_UNEXPECTED_FILE"].includes(error.code)
                 ? "Only up to five PNG, JPEG, or WebP images are allowed"
                 : "Invalid file upload";
@@ -71,6 +77,6 @@ app.use((error, req, res, next) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+app.listen(PORT, HOST, () => {
+    console.log(`Server listening on ${HOST}:${PORT}`);
 });

@@ -6,7 +6,8 @@ This is the complete contract inventory verified from the current repository, no
 
 | Method | Path | Current behavior | Success | Known error behavior | Source |
 |---|---|---|---|---|---|
-| `POST` | `/api/commissions` | Accepts multipart form data with text fields `name`, `contact`, optional `details`, and up to five files under repeated field `image`. Files are held in memory, forwarded to Discord, and not retained or publicly served. | `201` with `{ success: true, message: "Commission processed" }` only after Discord and Notion succeed. | `400` for missing `name`/`contact`, more than five files, files over 50 MiB, or MIME types other than PNG/JPEG/WebP. `502` for required Discord/Notion failure. `500` for unexpected controller failure. | `server/src/routes/commissionRoutes.js`, `server/src/controllers/commissionController.js`, `server/src/services/commissionService.js` |
+| `POST` | `/api/commissions` | Accepts multipart form data with text fields `name`, `contact`, optional `details`, and up to five files under repeated field `image`. Each file is at most 5 MiB. Files are held in memory, forwarded to Discord, and not retained or publicly served. | `201` with `{ success: true, message: "Commission processed" }` only after Discord and Notion succeed. | `400` for missing `name`/`contact`, more than five files, a file over 5 MiB, or MIME types other than PNG/JPEG/WebP. Oversize files return `{ success: false, message: "Each image must be 5 MiB or smaller" }`. `502` for required Discord/Notion failure. `500` for unexpected controller failure. | `server/src/routes/commissionRoutes.js`, `server/src/app.js`, `server/src/controllers/commissionController.js`, `server/src/services/commissionService.js` |
+| `GET` | `/healthz` | Returns a lightweight process health response for local and Render probes; it does not contact Discord or Notion. | `200` with `{ status: "ok" }` while the Node process is serving requests. | Standard Express failure behavior if the process cannot serve the request. | `server/src/app.js`, `render.yaml` |
 
 ## Client routes
 
@@ -24,7 +25,7 @@ This is the complete contract inventory verified from the current repository, no
 - `contact`: required non-empty client string; server checks truthiness only.
 - `details`: optional client string, passed through to the service.
 - `image`: zero through five files from the client, appended as repeated multipart fields.
-- Server file checks: each file must declare exactly `image/png`, `image/jpeg`, or `image/webp` and be no larger than 50 MiB; uploads use in-memory storage and are not retained.
+- Server file checks: each file must declare exactly `image/png`, `image/jpeg`, or `image/webp` and be no larger than 5 MiB; uploads use in-memory storage and are not retained.
 
 ## Response messages
 
@@ -39,6 +40,7 @@ Current success and failure messages are defined in `commissionController.js` an
 ## Environment and external integrations
 
 - `PORT` is read by `server/src/app.js`, defaulting to `3000`.
+- The server listens on `0.0.0.0` and uses `PORT`, defaulting to `3000`; Render uses `GET /healthz` as its health check.
 - `DISCORD_WEBHOOK`, `NOTION_API_KEY`, and `NOTION_DATABASE_ID` are loaded server-side from environment configuration by `server/src/services/commissionService.js`; secret values must remain in the ignored `server/.env` file or deployment environment.
 - On the first submission, the service retrieves and validates the live Notion data-source schema, then caches the validated schema until process restart. It writes `Task name` = `New Commission`, `Status` = `Not started`, the live compatible Rich Text commissioner property = `contact`, and `Description` = `details`; blank properties are omitted.
 - Google Fonts are loaded from `fonts.googleapis.com` in `client/public/index.html`.

@@ -11,7 +11,7 @@ These are observations from the current code, not fixes made by the documentatio
 - The browser and server now support up to five selected images, but browser-declared MIME types are not a substitute for binary content-signature validation in a hardened deployment.
 - There is no root `package.json`, no client package manifest, and no test script in `server/package.json`.
 - The static commission form now has labels, loading/disabled state, and explicit handling for rejected fetches and invalid JSON responses; visual browser testing remains manual because no test harness exists.
-- No CI, deployment, database, authentication, monitoring, backup, or rollback configuration is present.
+- No CI, database, authentication, monitoring, backup, or rollback configuration is present. Render web-service configuration is present in `render.yaml`; production deployment and provider health remain unverified in this repository.
 - Several gallery entries use dates later than the repository context date; whether those are intentional filenames or future-dated content is unknown.
 
 ## Unknowns requiring a human decision

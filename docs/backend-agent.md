@@ -11,7 +11,7 @@ Scope: Express composition, routes, validation, uploads, and external integratio
 - Handle temporary files and rejected uploads deliberately. A validation failure must not leave unmanaged files behind.
 - External webhook failure is a user-visible submission failure. Do not return `201` unless the required integration succeeded.
 - Do not treat the empty `commissionValidator.js` as active validation. Either wire it into the request path or remove it deliberately in a documented change.
-- The current commission implementation uses Multer memory storage, accepts at most five files with exact MIME types `image/png`, `image/jpeg`, and `image/webp`, forwards buffers to Discord, and does not retain or publicly serve uploads. See `server/src/routes/commissionRoutes.js`, `server/src/app.js`, and `server/src/services/commissionService.js`.
+- The current commission implementation uses Multer memory storage, accepts at most five files of no more than 5 MiB each with exact MIME types `image/png`, `image/jpeg`, and `image/webp`, forwards buffers to Discord, and does not retain or publicly serve uploads. Multer size failures map to a safe 400 response stating the 5 MiB limit. See `server/src/routes/commissionRoutes.js`, `server/src/app.js`, and `server/src/services/commissionService.js`.
 - `server/src/services/commissionService.js` validates the live Notion data-source schema on the first submission and caches it until restart. It writes only the confirmed `Task name`, `Status`, compatible Rich Text commissioner, and `Description` properties, omitting blank fields.
 - Dual-provider writes are non-atomic: record redacted provider outcomes, return failure on partial success, do not retry automatically, and document manual reconciliation.
 

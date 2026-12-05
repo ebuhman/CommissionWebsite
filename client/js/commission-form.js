@@ -1,6 +1,7 @@
 import { submitCommission } from "../services/commissionApi.js";
 
 const acceptedTypes = new Set(["image/png", "image/jpeg", "image/webp"]);
+const maxImageSizeBytes = 5 * 1024 * 1024;
 const form = document.getElementById("commission-form");
 
 if (form) {
@@ -25,6 +26,7 @@ if (form) {
         const files = Array.from(images.files || []);
         if (files.length > 5) return "Please select no more than 5 images.";
         if (files.some((file) => !acceptedTypes.has(file.type))) return "Images must be PNG, JPEG, or WebP files.";
+        if (files.some((file) => file.size > maxImageSizeBytes)) return "Each image must be 5 MiB or smaller.";
         return "";
     };
 
