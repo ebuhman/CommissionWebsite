@@ -55,9 +55,6 @@ export const galleryData = [
         src: "/client/assets/images/Gallery/Screenshot 2025-04-08 230918.png",
     },
     {
-        src: "/client/assets/images/Gallery/Screenshot 2025-04-12 210454.png",
-    },
-    {
         src: "/client/assets/images/Gallery/Screenshot 2025-06-02 234028.png",
     },
     {
