@@ -11,6 +11,7 @@ Scope: browser routing, page composition, components, client data, and API calls
 - Commission submission must handle network rejection, non-JSON responses, unsuccessful JSON responses, and duplicate submission state. The current implementation does not fully do this; improvements must preserve the success/failure contract.
 - The commission form now uses repeated `image` fields for up to five PNG/JPEG/WebP files no larger than 5 MiB each, with accessible guidance, loading state, duplicate prevention, and recoverable errors. Sources: `client/js/components/CommissionForm.js`, `client/js/commission-form.js`, and `client/services/commissionApi.js`.
 - Asset path changes must be checked against the static root configured in `server/src/app.js`.
+- Gallery images use optimized WebP thumbnails for grid loading and separate full-size WebP assets for modal viewing; preserve the `data-full-src`, lazy-loading, and asynchronous-decoding behavior when changing gallery rendering.
 - When changing pricing, gallery inventory, About links, or Terms of Service, treat the data/copy as user-facing product behavior and test the affected page.
 
 Primary sources: `client/main.js`, `client/pages`, `client/js/components`, `client/services/commissionApi.js`, `client/data`, `client/public/index.html`.

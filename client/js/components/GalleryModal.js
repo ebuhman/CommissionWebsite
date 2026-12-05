@@ -53,7 +53,7 @@ const openModal = image => {
     const dialog = modal.querySelector(".gallery-modal__dialog");
     const modalImage = modal.querySelector(".gallery-modal__image");
 
-    modalImage.src = image.currentSrc || image.src;
+    modalImage.src = image.dataset.fullSrc || image.currentSrc || image.src;
     modalImage.alt = image.alt || "Gallery image";
     modal._trigger = image;
     modal.hidden = false;

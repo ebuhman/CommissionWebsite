@@ -39,6 +39,7 @@ Current success and failure messages are defined in `commissionController.js` an
 - The large gallery displays at most 20 images per page and provides accessible Previous/Next controls. The static and dynamic gallery paths share `client/js/components/GalleryPagination.js`; the static page initializes it from `client/public/index.html`, and the dynamic page initializes it from `client/pages/gallery.js` after mounting the grid.
 - Clicking or keyboard-activating a large-gallery image opens the shared accessible image modal. The modal preserves aspect ratio, has no description content, and closes with Escape, its top-right close button, or backdrop activation. Sources: `client/js/components/GalleryModal.js`, `client/public/index.html`, `client/pages/gallery.js`, and the scoped rules in `client/css/pages.css`.
 - Four stylesheets are loaded in order in `client/public/index.html`: `base.css`, `layout.css`, `components.css`, `pages.css`.
+- Gallery thumbnails are served from `client/assets/images/Gallery/optimized/thumbs/` and use `loading="lazy"` plus `decoding="async"`; modal full-size images are served from `client/assets/images/Gallery/optimized/full/` through `data-full-src`. The original gallery source files remain in the repository as conversion inputs and are not used by the gallery grid after optimization. Sources: `client/public/index.html`, `client/data/galleryData.js`, `client/js/components/GalleryGrid.js`, and `client/js/components/GalleryModal.js`.
 
 ### About bio
 
